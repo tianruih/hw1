@@ -18,6 +18,23 @@ void split(Node*& in, Node*& odds, Node*& evens)
 {
   /* Add code here */
 // WRITE YOUR CODE HERE
+  if (in == nullptr){
+    return;
+  }
+
+  Node* NextOne = in->next;
+
+  if (in->value % 2 != 0){
+    in->next = odds;
+    odds = in;
+  }
+  else {
+    in->next = evens;
+    evens = in;
+  }
+  
+  split (NextOne, odds, evens);
+  in = nullptr;
 }
 
 /* If you needed a helper function, write it here */
